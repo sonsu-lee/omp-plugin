@@ -1,0 +1,53 @@
+# omp-plugin
+
+요청이나 이슈를 받아 구현하고 draft PR로 올리는 개발 흐름을 담은 [omp](https://omp.sh) 플러그인입니다.
+
+```text
+/dev issue://204
+/dev 검색 결과를 최신순으로도 볼 수 있게 해줘
+/dev 결제 모듈 리팩터링, 커밋까지만
+/dev
+```
+
+아무것도 적지 않으면 지금까지 대화에서 합의한 내용으로 시작합니다. 커맨드 없이 "issue://204 작업해서 PR 올려줘"라고 해도 됩니다.
+
+머지는 사람이 합니다. 이슈는 확인을 받고 올리고, 본인 저장소의 PR은 draft로 바로 올립니다.
+
+## 설치
+
+```bash
+omp plugin link ~/dev/projects/omp-plugin
+```
+
+`git`, `gh`, Node.js 22.18 이상, Python 3가 필요합니다.
+
+## 구성
+
+| 스킬 | 하는 일 |
+| --- | --- |
+| `develop` | 요청이나 이슈에서 draft PR까지 진행. 개발 원칙도 여기에 있음 |
+| `simplify-code` | 필요 없는 코드 덜어내기 |
+| `write-issue` | 이슈 초안 작성 |
+| `write-pr` | PR 제목과 본문 작성 |
+| `git-conventions` | 브랜치 이름과 커밋 나누기 |
+| `review-pr` | 다른 사람의 PR 리뷰 |
+| `design-ui` | 화면 디자인 |
+| `review-ui` | 화면 검토 |
+
+`rules/readable-top.md`는 모든 세션에 적용됩니다. 길어지면 다른 지시가 묻히므로 세 줄을 넘기지 않습니다.
+
+## 고칠 때
+
+- 같은 불편이 실제 작업에서 두 번 나왔을 때만 추가합니다.
+- `develop`은 판단을 바꾼 원칙의 이름을 결과에 적습니다. 한 번도 나오지 않는 원칙과 쓰지 않는 기능은 지웁니다.
+- 기계로 잡을 수 있는 것은 린트에, 특정 프로젝트의 규칙은 그 저장소에 둡니다.
+- 리뷰 도구는 정하지 않습니다. 사용자의 `AGENTS.md`나 프로젝트 규칙을 따릅니다.
+
+## 참고한 것
+
+원칙의 문장은 새로 썼고, 생각은 아래에서 가져왔습니다.
+
+- [pstack](https://github.com/cursor/plugins/tree/main/pstack): MIT License, Copyright (c) 2026 Lauren Tan
+- [ponytail](https://github.com/DietrichGebert/ponytail)
+- [mattpocock/skills](https://github.com/mattpocock/skills)
+- [안 봐도 뻔한 우선순위 큐처럼](https://saengmotmi.netlify.app/article/i-dont-read-priority-queues/)
