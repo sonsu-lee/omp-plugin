@@ -1,8 +1,6 @@
 ---
 name: git-conventions
 description: "Determine branch names, atomic commit splits, stacked PR branch topology, and commit message drafts aligned with the repository's existing rules and merge strategy. Use this skill when the user asks how to name a branch, organize or split commits, set up stacked PR branches, or draft commit messages. Do not use for writing PR descriptions, issue tickets, or code reviews."
-metadata:
-  version: "0.2.1"
 ---
 
 # 브랜치 · 커밋 원칙 가이드
@@ -24,8 +22,4 @@ metadata:
 
 - **브랜치명 잠정 기본값 *(저장소·트래커 규칙 부재 시)***: 업계 단일 표준이 없으므로 규칙이 없을 때만 `<type>/<ticket-id>-<short-kebab>`(티켓 없으면 `<type>/<short-kebab>`)을 제안한다.
 - **Stacked PR 분기**: 한 PR에 담기에는 크고 순서 의존성이 있는 변경(예: 선행 리팩터링 → 스키마/인터페이스 → 구현 → 플래그)만 스태킹한다. 독립 작업은 스태킹하지 말고 기본 브랜치에서 병렬로 분기한다.
-- **스택 도구 우선, 수동 폴백**: 환경이나 저장소에 스택 도구(GitHub 네이티브 `gh stack`의 `init`/`add`/`submit`/`sync`/`rebase`, 또는 `gt`/Graphite, `gs`/git-spice, `jj`)가 감지되면 **해당 도구의 브랜치·base 관리와 동기화 방식을 우선 따른다**. 도구가 없을 때만 수동으로 직전 부모 브랜치에서 분기하고, 부모 PR이 머지된 뒤(특히 Squash 머지 후) `git rebase --onto`로 자식 브랜치를 정리하고 PR의 base 브랜치를 변경한다.
-
-## 4. 하네스 중립 원칙
-
-이 스킬은 브랜치명·분리 기준·메시지 초안만 다루며 특정 `git commit`/`git push` 실행 방식을 강제하지 않는다. 실제 git 조작은 사용자 요청 시 현재 실행 환경의 기본 워크플로우를 따른다.
+- **스택 도구 우선, 수동 폴백**: 스택 도구(`gh stack`, `gt`, `gs`, `jj`)가 있으면 **그 도구의 방식을 따른다**. 도구가 없을 때만 수동으로 직전 부모 브랜치에서 분기하고, 부모 PR이 머지된 뒤(특히 Squash 머지 후) `git rebase --onto`로 자식 브랜치를 정리하고 PR의 base 브랜치를 변경한다.

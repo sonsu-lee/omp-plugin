@@ -1,8 +1,6 @@
 ---
 name: review-pr
 description: "Review a pull request diff for goal alignment, defects, risk, and Small CLs split opportunities, and draft structured feedback using Conventional Comments. Use this skill when the user asks to review a PR, inspect a branch diff for feedback, check someone else's changes, or prepare review comments. Do not use for writing a PR description, drafting an issue ticket, or directly editing code."
-metadata:
-  version: "0.2.1"
 ---
 
 # Pull Request 리뷰 가이드

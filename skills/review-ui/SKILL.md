@@ -1,8 +1,6 @@
 ---
 name: review-ui
 description: "Critique a UI design, mockup, or running screen from the user's side and return located findings with the smallest fix, without changing the design. Use this skill whenever the user asks to review, audit, or get feedback on a screen, asks whether a design works or feels cluttered, wants persona or first-time-user feedback, or when a finished design needs an independent check. Do not use for making or fixing the design, reviewing code diffs, or accessibility certification."
-metadata:
-  version: "0.3.0"
 ---
 
 # UI 검토 가이드

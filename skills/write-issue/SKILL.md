@@ -1,8 +1,6 @@
 ---
 name: write-issue
 description: "Draft or refine an issue ticket for GitHub Issues, Linear, Jira, or other trackers around the problem, a checkable proposal, and the constraints that must hold. Use this skill whenever the user asks to create, file, rewrite, or structure a bug report, feature request, chore, or tech-debt ticket—even if they only share raw notes, error logs, or a rough problem statement. Do not use for PR descriptions, code reviews, PRDs, or ADRs."
-metadata:
-  version: "0.4.0"
 ---
 
 # 이슈 티켓 작성 가이드
@@ -80,10 +78,8 @@ metadata:
 - 조회할 수 없으면 초안 **본문과 따로** 메타데이터 요약을 붙이고, 모르는 값은 추측하지 않고 `[확인 필요]`로 남긴다.
 
 ### 4단계. 마무리 점검
-- 출력은 직접 실행해 얻은 것만 쓴다. 버전과 이슈 번호가 실제인지 확인하고, 확인하지 못한 것은 그렇게 밝힌다.
 - 토큰, 비밀번호, 개인정보, 비공개 경로를 지운다.
 - 다른 저장소의 이슈는 전체 URL로 링크한다.
-- 새 정보가 없는 문장을 덜어낸다.
 
 ## 초안과 발행의 분리
 이슈는 작업의 기준이 되므로 **먼저 초안을 보여 주고, 승인받은 뒤에** 만들거나 수정한다. 처음부터 등록해 달라고 한 경우도 같다. 승인받은 뒤 내용이 달라지면 바뀐 부분을 다시 확인받는다.

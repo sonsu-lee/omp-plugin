@@ -1,8 +1,7 @@
 ---
 name: write-pr
 description: "Draft or refresh a reviewer-focused pull request title and description aligned with Google Small CLs, stacked PR workflows, repository merge strategies, and deterministic git diff verification. Use this skill whenever the user asks to write a PR description, fill out a PR template, prepare a branch or stacked PR for review, split an oversized PR, or update a PR body after rework—even if they only say 'open a PR' or 'put this up for review'. Do not use for writing issue tickets, reviewing someone else's PR, or standalone commit messages."
-metadata:
-  version: "0.4.0"
+compatibility: "Requires git and Python 3; publishing requires an authenticated gh CLI."
 ---
 
 # Pull Request 작성 · 검증 가이드
@@ -40,17 +39,17 @@ PR 설명의 역할은 **diff만 봐서는 알 수 없는 맥락**을 리뷰어�
 저장소 템플릿이 없으면 아래 뼈대를 기본으로 사용한다. 다만 오타·설정 1~2곳 같은 **소규모 변경(S)**은 섹션 헤딩을 생략하고 1문단으로 축약한다.
 
 1. **요약 (첫 1~3문장, 역피라미드)**: 이 변경이 **무엇을 해결하고 왜 필요한지, 목적이 무엇인지**를 평어로 쓴다. 첫 단락만으로 리뷰어가 "내가 봐야 할 PR인지" 판단할 수 있어야 한다. 연결된 이슈가 있으면 한 번만 링크하고, 이슈 번호를 추측해 지어내지 않는다. `Closes #123`은 이슈의 결과와 제약을 모두 만족할 때만 쓴다. 남은 것이 있으면 `Refs #123`으로 적고 무엇이 남았는지 밝힌다.
-2. **스택 맥락 (Stack Context / Stack Map)** *(Stacked PR일 때만, 요약 바로 아래)*: GitHub 네이티브 스택(`gh stack submit`)이나 Graphite처럼 UI에서 스택 순서와 링크를 자동 관리하는 도구를 쓴다면 중복 링크 표를 생략하고 **하위 PR이 제공하는 기능과 현재 슬라이스의 경계**만 짧게 적는다. 스택 도구 없이 수동으로 운용할 때만 전체 스택 순서, base 브랜치, 머지 후 리베이스·base 변경 안내를 포함한 Stack Map을 둔다([Small CLs 및 Stacked PR 가이드](references/small-cls-and-diagrams.md)).
-3. **먼저 볼 곳** *(중·대형 PR이나 리스크 변경 시)*: [Review Guide 및 검증 가이드](references/review-guide.md)를 참고해, 우리가 정한 제한·순서·실패 처리가 있는 코드와 판단을 구하는 지점을 최대 3개 적는다. 읽지 않아도 되는 부분은 이유와 함께 한 줄로 적는다.
+2. **스택 맥락 (Stack Context / Stack Map)** *(Stacked PR일 때만, 요약 바로 아래)*: [Small CLs 및 Stacked PR 가이드](references/small-cls-and-diagrams.md)의 "스택 도구 우선"에 따라 하위 PR과의 경계나 Stack Map을 적는다.
+3. **먼저 볼 곳** *(중·대형 PR이나 리스크 변경 시)*: [먼저 볼 곳 작성법](references/review-guide.md)을 참고해, 우리가 정한 제한·순서·실패 처리가 있는 코드와 판단을 구하는 지점을 최대 3개 적는다. 읽지 않아도 되는 부분은 이유와 함께 한 줄로 적는다.
 4. **변경 내용과 설계 결정**: diff만으로는 드러나지 않는 **설계 결정과 버린 대안(Tradeoffs)**, 동작 변경·부수효과·권한/API/스키마 영향을 적는다. 데이터 흐름, 상태 전이, 컴포넌트 경계, 실행 순서가 바뀌는 작업에만 **Mermaid 구조도**(기존 동작 변경이면 Before/After)를 추가한다. 요청에 없어서 직접 정한 것과 티켓의 세부 지시에서 벗어난 항목은 여기서 한 줄씩 밝히고, 나중에 이유를 모르고 되돌릴 만한 아키텍처 결정은 별도 문서 대신 상황, 검토한 것, 결정, 감수할 것을 한 줄씩 적는다. 출력·진단 메시지·런타임 동작이 바뀌면 실제로 실행한 Input/Before/After 예시를 넣고, 리팩터링·최적화처럼 출력이 그대로여야 하는 변경이면 무엇이 같아야 하고 어떻게 비교했는지 적는다([동작 변경 증거 작성법](references/behavior-evidence.md)).
-5. **Verification (실제 검증 결과)**: CI가 확인하는 린트, 타입 검사, 테스트는 적지 않는다. CI로 알 수 없는 것 가운데 실제로 실행한 명령어와 관찰 결과만 기록하고, 없으면 섹션을 뺀다. 실행하지 않은 항목은 절대 체크하지 않으며, 미실행 사유와 기대 결과를 사실대로 구분해 적는다([Review Guide 및 검증 가이드](references/review-guide.md)).
+5. **Verification (실제 검증 결과)**: CI가 확인하는 린트, 타입 검사, 테스트는 적지 않는다. CI로 알 수 없는 것 가운데 실제로 실행한 명령어와 관찰 결과만 기록하고, 없으면 섹션을 뺀다. 머지 판단에 필요한데 실행하지 못한 것은 이유와 확인할 명령을 적는다. 템플릿 체크박스는 실행한 것만 `[x]`로 두고, 나머지는 `[ ]` 옆에 이유를 붙인다.
 6. **리스크와 롤백** *(운영 영향이 있을 때만)*: 영향 범위(blast radius), 피처 플래그나 revert 가능 여부, 마이그레이션 같은 비가역 작업 유무를 적는다.
 
 ### 4단계. Diff 정합성을 스크립트로 검증한다
 초안을 작성하거나 갱신한 뒤, 본문이 실제 `git diff`와 일치하는지 아래 스크립트로 교차 검증한다.
 
 ```bash
-python3 scripts/check_pr_diff.py --base <base-or-parent-branch> --body <draft-file>
+python3 <이 스킬 폴더>/scripts/check_pr_diff.py --base <base-or-parent-branch> --body <draft-file>
 ```
 
 (`--body -`로 표준 입력을 전달할 수 있으며, 일반 PR에서 `--base`를 생략하면 기본 브랜치를 자동 탐지한다.)
@@ -65,7 +64,7 @@ python3 scripts/check_pr_diff.py --base <base-or-parent-branch> --body <draft-fi
 스크립트를 실행할 수 없는 환경이라면 `git diff --name-status <base>...HEAD`와 동일한 항목을 직접 대조한다.
 
 ### 5단계. Cut 패스와 재작업 갱신
-- **Cut 패스**: 리뷰어의 의사결정에 기여하지 않는 문장을 덜어낸다. 한계와 검증은 머지 여부를 바꿀 수 있는 것만 본문에 남기고, 나머지는 사용자에게 하는 보고에만 적는다. 같은 사실을 두 섹션에 적지 않는다. diff 나열, 브랜치 작업 히스토리 서술("처음엔 A로 했다가 리뷰 후 B로 바꿈"), 자화자찬("robust/clean"), 중복 진술을 삭제한다([Review Guide 및 검증 가이드](references/review-guide.md)).
+- **Cut 패스**: 리뷰어의 의사결정에 기여하지 않는 문장을 덜어낸다. 한계와 검증은 머지 여부를 바꿀 수 있는 것만 본문에 남기고, 나머지는 사용자에게 하는 보고에만 적는다. 같은 사실을 두 섹션에 적지 않는다. diff 나열, 테스트 이름 목록, 브랜치 작업 히스토리("처음엔 A로 했다가 리뷰 후 B로 바꿈"), 자화자찬("robust/clean"), 에이전트 서명을 지운다.
 - **재작업(Rework / force-push) 갱신**: 리뷰 반영이나 리베이스로 브랜치가 바뀌면 하단에 수정 로그를 쌓지 않고 **현재 diff 기준으로 본문 전체를 최신화**한 뒤 4단계 검증을 다시 통과시킨다.
 
 ## 초안과 발행의 분리
