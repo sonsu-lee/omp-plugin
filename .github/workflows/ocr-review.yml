@@ -1,0 +1,18 @@
+name: OCR Review
+
+on:
+  pull_request:
+    types: [opened, ready_for_review]
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  ocr:
+    # 누가 시작할 수 있는지, 모델, 한도는 공통 워크플로에서 정한다.
+    uses: sonsu-lee/.github/.github/workflows/ocr-review.yml@main
+    secrets:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
