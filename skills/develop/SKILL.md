@@ -1,6 +1,6 @@
 ---
 name: develop
-description: "Run one complete development workflow, from a request or an issue to a verified draft pull request, for a feature, bug fix, or refactoring: settle the outcome, build, trim, review once, verify, and publish. Use this skill whenever the user runs /dev, hands over an issue to finish such as 'issue://204 작업해서 PR 올려줘' or 'work on #204', or asks for a change to be carried through to a PR. Do not use for a quick edit the user only wants in the working tree, for questions, for writing only an issue or a PR description, for reviewing someone else's PR, or for merging."
+description: "Run one complete development workflow, from a request or an issue to a verified draft pull request, for a feature, bug fix, or refactoring: settle the outcome, build, trim, review once, verify, publish, and see the first CI run through. Use this skill whenever the user runs /dev, hands over an issue to finish such as 'issue://204 작업해서 PR 올려줘' or 'work on #204', or asks for a change to be carried through to a PR. Do not use for a quick edit the user only wants in the working tree, for questions, for writing only an issue or a PR description, for reviewing someone else's PR, or for merging."
 compatibility: "Requires omp, git, an authenticated gh CLI, and Node.js 22.18 or later."
 ---
 
@@ -57,10 +57,11 @@ compatibility: "Requires omp, git, an authenticated gh CLI, and Node.js 22.18 or
    커밋하지 않은 변경 가운데 이 작업의 것이 없는지 확인한다. 작업과 무관한 변경은 건드리지 않고 알린다. 나머지 표시는 요청에 필요한 변경인지 확인한다.
 5. todo의 항목마다 실행해서 확인한다. 4번이나 5번에서 코드를 고치면 검사하고 커밋한 뒤 4번부터 다시 한다. 전체 리뷰는 다시 하지 않는다.
 6. `write-pr` 스킬로 그 커밋을 푸시하고 draft PR을 올린다.
+7. `gh pr checks --watch`로 첫 CI가 끝날 때까지 기다린다. 올린 직후라 검사가 없다고 나오면 잠시 뒤 다시 보고, CI가 없는 저장소면 넘어간다. 이 변경 때문에 실패했으면 고쳐서 커밋하고 4번과 5번을 거쳐 푸시한 뒤 한 번 더 기다린다. 그래도 실패하거나 base에서도 실패하면 멈추고 알린다. 리뷰는 기다리지 않는다.
 
 ## 5. 알리기
 
 - 인터페이스나 구조가 바뀌었으면 맨 위 흐름의 코드. PR 본문에도 넣는다
 - 원하는 결과마다 무엇으로 확인했는지
-- 직접 정한 것, 확인하지 못한 것, 아직 돌지 않은 리뷰. 다른 선택지나 바꾸는 방법을 함께 적으면 실제로 가능한지 확인한다
+- CI 결과, 직접 정한 것, 확인하지 못한 것, 아직 돌지 않은 리뷰. 다른 선택지나 바꾸는 방법을 함께 적으면 실제로 가능한지 확인한다
 - 판단을 바꾼 원칙을 바뀐 결정과 함께 한 줄로, 최대 3개. 없으면 "바꾼 원칙 없음"이라고 적는다
