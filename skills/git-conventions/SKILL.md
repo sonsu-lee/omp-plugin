@@ -23,4 +23,4 @@ description: "Determine branch names, atomic commit splits, stacked PR branch to
 - **규칙이 없을 때의 브랜치 이름**: 정해진 표준이 없으므로 저장소나 트래커 규칙이 없을 때만 `<type>/<issue-id>-<short-kebab>`을 쓴다. 이슈 번호가 없으면 `<type>/<short-kebab>`으로 짓는다.
 - **스택 PR을 쓸 때**: 한 PR에 담기에는 크고 앞선 변경에 기대는 작업(예: 선행 리팩터링 → 동작하는 기능 조각 → 기능 플래그 켜기)만 스택으로 나눈다. 서로 관련 없는 작업은 스택으로 쌓지 말고 기본 브랜치에서 따로 분기한다.
 - **스택 도구가 있을 때와 없을 때**: `gh stack`, `gt`, `gs`, `jj` 같은 스택 도구가 있으면 그 도구의 방식을 따르고, 없을 때만 직전 부모 브랜치에서 직접 분기한다.
-- **부모 PR이 머지됐을 때**: 옛 부모 커밋이 새 base에 그대로 있으면 PR의 base만 바꾼다. 부모가 리베이스됐거나 스쿼시 머지돼 옛 부모 커밋이 없으면 `git rebase --onto <새 base> <옛 부모 커밋>`으로 이 PR의 커밋만 옮긴 뒤 base를 바꾼다.
+- **부모 PR이 머지됐을 때**: 옛 부모 커밋이 새 base에 그대로 있으면(`git merge-base --is-ancestor <옛 부모 커밋> <새 base>`) PR의 base만 바꾼다. 스쿼시나 리베이스 머지로 옛 부모 커밋이 없으면 `git rebase --onto <새 base> <옛 부모 커밋>`으로 이 PR의 커밋만 옮긴 뒤 base를 바꾼다.
