@@ -82,4 +82,4 @@ function uploadImage(image: Image) {
 
 줄이면서 빠진 동작이 없는지도 본다. 이 코드는 큐에 넣을 때 순서를 한 번만 정한다. 원래 훅은 보이는 이미지가 바뀌면 순서도 바꿨으므로 그 처리가 더 필요하다. 세 번 모두 실패했을 때 할 일도 호출하는 쪽에 보여야 한다.
 
-(업로드 예시의 출처: https://saengmotmi.netlify.app/article/i-dont-read-priority-queues/)
+(업로드 예시의 출처: [안 봐도 뻔한 우선순위 큐처럼](https://saengmotmi.netlify.app/article/i-dont-read-priority-queues/))
