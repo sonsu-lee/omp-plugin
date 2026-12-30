@@ -45,7 +45,7 @@ Google Engineering Practices의 [Small CLs 가이드](https://google.github.io/e
 3. #103 갱신 기능 플래그 켜기
 ```
 
-- 부모를 스쿼시나 리베이스로 머지했으면 부모의 커밋을 빼고 리베이스한 뒤 base를 바꾼다. 머지 커밋으로 머지했으면 base만 바꾼다.
+- 부모가 머지됐을 때, 이 브랜치가 갈라져 나온 부모 커밋이 새 base에 그대로 들어 있으면(`git merge-base --is-ancestor <옛 부모 커밋> <새 base>`) PR의 base만 바꾼다. 스택 아래쪽을 한 번이라도 스쿼시하거나 리베이스했으면 들어 있지 않다. 그때는 `git rebase --onto <새 base> <옛 부모 커밋>`으로 이 PR의 커밋만 옮긴 뒤 바꾼다.
 - 어떤 방식을 쓰든 하위 PR은 번호만 적지 말고 **기능 단위로 무엇을 제공하는지** 드러내며, `git diff`와 `scripts/check_pr_diff.py`는 반드시 **직전 부모 브랜치(`--base <parent-branch>`)** 기준으로 실행한다.
 
 ## 3. 변경 규모(S / M / L)별 본문 밀도
