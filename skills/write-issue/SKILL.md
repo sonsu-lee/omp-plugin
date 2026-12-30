@@ -56,7 +56,7 @@ description: "Draft or refine an issue ticket for GitHub Issues, Linear, Jira, o
 
 ## Reproduction
 
-<문제를 보여 주는 가장 작은 코드나 번호를 매긴 절차, 이어서 실제 결과. 필요하면 버전과 환경.>
+<버그가 나는 데 필요한 버전, 설정, 데이터. 이어서 그대로 따라 할 수 있는 가장 작은 코드나 번호를 매긴 절차와 실제 결과.>
 
 ## Expected behavior
 
@@ -68,6 +68,7 @@ description: "Draft or refine an issue ticket for GitHub Issues, Linear, Jira, o
 ```
 
 - 첫 문단만 읽어도 문제를 알 수 있어야 한다.
+- 재현 절차는 가능하면 직접 따라 해서 같은 결과가 나오는지 확인한다. 특정 조건에서만 나면 나지 않는 경우도 적는다. 재현하지 못했으면 절차를 지어내지 말고, 관찰한 것(시각, 빈도, 로그, 환경)과 더 확인할 것을 적는다.
 - "Out of scope" 섹션은 두지 않는다. 작업자가 쉽게 넘어갈 만한 범위가 있으면 관련된 곳에 한 줄로 적는다.
 - 제안과 결정된 사항을 구분한다. 정해지지 않은 것을 정해진 것처럼 쓰지 않는다.
 
