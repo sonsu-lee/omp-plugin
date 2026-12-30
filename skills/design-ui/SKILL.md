@@ -1,8 +1,6 @@
 ---
 name: design-ui
 description: "Design screens for any app, website, landing page, dashboard, or admin tool, from a one-line request, an existing file, or reference screenshots, and deliver them with the states, components, and tokens needed to build them. Use this skill whenever the user asks to design, draw, mock up, restyle, or polish an interface, match the look of a reference, choose colors, or build a design system, even if they only say 'draw the today screen' or 'this looks crude'. Do not use for critiquing a design without changing it, writing production UI code, or making standalone logos, illustrations, or slides."
-metadata:
-  version: "0.3.0"
 ---
 
 # UI 디자인 가이드
@@ -25,8 +23,8 @@ metadata:
 ### 2. 프로젝트에 이미 있는 것이 우선한다
 디자인 문서, 토큰, 컴포넌트, 기존 화면, 실제 코드를 먼저 읽고 그 이름과 방식을 이어 쓴다. 없는 것만 새로 만든다. 그릴 곳을 정해 주지 않았으면 연결된 디자인 도구에 그리고, 없으면 HTML 파일 한 장으로 만든다.
 
-### 3. 묻지 않고 정하되, 정한 것은 밝힌다
-빠진 정보는 맥락에서 찾는다. 없으면 가장 타당한 쪽으로 정해 끝까지 만들고 정한 것은 보고에 적는다. 답에 따라 결과물 전체가 달라지는데 추론할 근거도 없을 때만 묻는다. 사용자가 색감이나 분위기를 고르고 싶어 하면 말로 설명하지 말고 **같은 화면에 두세 가지 안을 적용해 나란히** 보여준다.
+### 3. 분위기를 고를 때는 나란히 보여준다
+사용자가 색감이나 분위기를 고르고 싶어 하면 말로 설명하지 말고 **같은 화면에 두세 가지 안을 적용해 나란히** 보여준다.
 
 ### 4. 참고 화면은 재서 규칙으로 바꾼다
 느낌만 따라 하면 색만 비슷한 다른 화면이 된다. 여러 장에서 똑같이 유지되는 틀, 색마다 맡은 역할, 여백과 높이를 이미지에서 재고, 화면이 아니라 그 규칙을 옮긴다. 참고에도 흠이 있다. 같은 버튼이 여러 군데 있거나 드물게 쓰는 버튼이 가장 진하면 따라 하지 않는다. 로고, 전용 글꼴, UI Kit 파일, 그 제품 고유의 모양도 옮기지 않는다.

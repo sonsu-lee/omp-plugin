@@ -1,8 +1,7 @@
 ---
 name: write-pr
 description: "Draft or refresh a reviewer-focused pull request title and description aligned with Google Small CLs, stacked PR workflows, repository merge strategies, and deterministic git diff verification. Use this skill whenever the user asks to write a PR description, fill out a PR template, prepare a branch or stacked PR for review, split an oversized PR, or update a PR body after rework—even if they only say 'open a PR' or 'put this up for review'. Do not use for writing issue tickets, reviewing someone else's PR, or standalone commit messages."
-metadata:
-  version: "0.4.0"
+compatibility: "Requires git and Python 3; publishing requires an authenticated gh CLI."
 ---
 
 # Pull Request 작성 · 검증 가이드
@@ -36,36 +35,38 @@ PR 설명의 역할은 **diff만 봐서는 알 수 없는 맥락**을 리뷰어�
 - **Squash and merge**: PR 제목이 곧 기본 브랜치의 최종 커밋 메시지가 되므로 저장소 커밋 컨벤션(Conventional Commits 등), 길이 제한, 이슈 번호 형식을 제목에 엄격히 맞춘다.
 - **Merge commit / Rebase**: PR 제목은 리뷰어와 릴리즈 노트 가독성 중심으로 작성하고, 개별 커밋 메시지의 정리 필요성도 함께 살핀다.
 
-### 3단계. 리뷰어 중심으로 본문을 작성한다
-저장소 템플릿이 없으면 아래 뼈대를 기본으로 사용한다. 다만 오타·설정 1~2곳 같은 **소규모 변경(S)**은 섹션 헤딩을 생략하고 1문단으로 축약한다.
+### 3단계. 읽는 사람이 바로 이해하게 쓴다
+저장소 템플릿이 있으면 그 제목을 따른다. 없으면 제목을 고정하지 않고, 아래에서 이 PR에 필요한 것만 순서대로 쓴다. 이전 PR에서는 언어와 말투만 따르고 소제목 구성은 베끼지 않는다.
 
-1. **요약 (첫 1~3문장, 역피라미드)**: 이 변경이 **무엇을 해결하고 왜 필요한지, 목적이 무엇인지**를 평어로 쓴다. 첫 단락만으로 리뷰어가 "내가 봐야 할 PR인지" 판단할 수 있어야 한다. 연결된 이슈가 있으면 한 번만 링크하고, 이슈 번호를 추측해 지어내지 않는다. `Closes #123`은 이슈의 결과와 제약을 모두 만족할 때만 쓴다. 남은 것이 있으면 `Refs #123`으로 적고 무엇이 남았는지 밝힌다.
-2. **스택 맥락 (Stack Context / Stack Map)** *(Stacked PR일 때만, 요약 바로 아래)*: GitHub 네이티브 스택(`gh stack submit`)이나 Graphite처럼 UI에서 스택 순서와 링크를 자동 관리하는 도구를 쓴다면 중복 링크 표를 생략하고 **하위 PR이 제공하는 기능과 현재 슬라이스의 경계**만 짧게 적는다. 스택 도구 없이 수동으로 운용할 때만 전체 스택 순서, base 브랜치, 머지 후 리베이스·base 변경 안내를 포함한 Stack Map을 둔다([Small CLs 및 Stacked PR 가이드](references/small-cls-and-diagrams.md)).
-3. **먼저 볼 곳** *(중·대형 PR이나 리스크 변경 시)*: [Review Guide 및 검증 가이드](references/review-guide.md)를 참고해, 우리가 정한 제한·순서·실패 처리가 있는 코드와 판단을 구하는 지점을 최대 3개 적는다. 읽지 않아도 되는 부분은 이유와 함께 한 줄로 적는다.
-4. **변경 내용과 설계 결정**: diff만으로는 드러나지 않는 **설계 결정과 버린 대안(Tradeoffs)**, 동작 변경·부수효과·권한/API/스키마 영향을 적는다. 데이터 흐름, 상태 전이, 컴포넌트 경계, 실행 순서가 바뀌는 작업에만 **Mermaid 구조도**(기존 동작 변경이면 Before/After)를 추가한다. 요청에 없어서 직접 정한 것과 티켓의 세부 지시에서 벗어난 항목은 여기서 한 줄씩 밝히고, 나중에 이유를 모르고 되돌릴 만한 아키텍처 결정은 별도 문서 대신 상황, 검토한 것, 결정, 감수할 것을 한 줄씩 적는다. 출력·진단 메시지·런타임 동작이 바뀌면 실제로 실행한 Input/Before/After 예시를 넣고, 리팩터링·최적화처럼 출력이 그대로여야 하는 변경이면 무엇이 같아야 하고 어떻게 비교했는지 적는다([동작 변경 증거 작성법](references/behavior-evidence.md)).
-5. **Verification (실제 검증 결과)**: CI가 확인하는 린트, 타입 검사, 테스트는 적지 않는다. CI로 알 수 없는 것 가운데 실제로 실행한 명령어와 관찰 결과만 기록하고, 없으면 섹션을 뺀다. 실행하지 않은 항목은 절대 체크하지 않으며, 미실행 사유와 기대 결과를 사실대로 구분해 적는다([Review Guide 및 검증 가이드](references/review-guide.md)).
-6. **리스크와 롤백** *(운영 영향이 있을 때만)*: 영향 범위(blast radius), 피처 플래그나 revert 가능 여부, 마이그레이션 같은 비가역 작업 유무를 적는다.
+1. **첫 문단**: 지금까지 무엇이 문제였고, 이제 무엇이 어떻게 달라지는지, 누가 영향을 받는지 제목 없이 쓴다. 이것만 읽어도 왜 만든 PR인지 알 수 있어야 하고, 충분하면 여기서 끝낸다. 연결된 이슈가 있으면 한 번만 링크하고, 번호를 추측하지 않는다. `Closes #123`은 이슈의 결과와 제약을 모두 만족할 때만 쓰고, 남은 것이 있으면 `Refs #123`과 남은 일을 적는다. Stacked PR이면 바로 아래에 [스택의 순서](references/small-cls-and-diagrams.md)를 적는다.
+2. **달라진 결과**: 출력이나 동작이 바뀌면 설명을 늘리는 대신 같은 입력의 전후 결과를 코드나 표로 보여 준다. **버그 수정이면 읽는 사람이 그대로 따라 할 수 있는 [재현 경로](references/behavior-evidence.md#버그의-재현-경로)를 적고**, 같은 경로가 이제 어떻게 되는지 보여 준다. 인터페이스가 바뀌면 쓰는 쪽의 코드를 보여 준다. 출력이 그대로여야 하는 변경이면 무엇이 같아야 하고 어떻게 비교했는지 적는다([작성법](references/behavior-evidence.md)). 호출 순서, 상태, 모듈 경계가 바뀔 때만 Mermaid 구조도를 넣는다.
+3. **이렇게 한 이유**: 방향을 정한 이유, 버린 대안, 요청에 없어서 직접 정한 것, 티켓의 지시에서 벗어난 것을 적는다. diff를 보면 아는 변경은 나열하지 않는다. 나중에 이유를 모르고 되돌릴 만한 아키텍처 결정은 상황, 검토한 것, 결정, 감수할 것을 한 줄씩 적는다.
+4. **리뷰어가 알아야 할 것**: 큰 PR이면 [먼저 볼 곳](references/review-guide.md), 호환성이나 권한에 주는 영향, 머지한 뒤 할 일, 되돌리는 방법.
+
+**소제목**은 따로 찾아 읽을 내용이 있을 때만, 보통 세 개까지 붙인다. "Git과 pnpm을 다르게 확인하는 이유", "머지한 뒤 할 일"처럼 그 안의 내용을 말하는 이름을 쓴다. "요약", "변경 내용", "검증"처럼 어느 PR에나 붙는 이름은 쓰지 않는다.
+
+**검증 항목은 기본으로 넣지 않는다.** CI가 확인하는 것은 적지 않는다. 머지 판단을 바꿀 만한 것만 관련된 문단에 적되, 명령을 나열하지 말고 어떤 상황을 어떻게 확인해 무엇을 알았는지 한두 문장으로 쓴다. 확인하지 못한 위험도 같은 기준으로 적는다. 템플릿의 체크박스는 실행한 것만 `[x]`로 두고, 나머지는 `[ ]` 옆에 이유를 붙인다.
 
 ### 4단계. Diff 정합성을 스크립트로 검증한다
 초안을 작성하거나 갱신한 뒤, 본문이 실제 `git diff`와 일치하는지 아래 스크립트로 교차 검증한다.
 
 ```bash
-python3 scripts/check_pr_diff.py --base <base-or-parent-branch> --body <draft-file>
+python3 <이 스킬 폴더>/scripts/check_pr_diff.py --base <base-or-parent-branch> --body <draft-file>
 ```
 
 (`--body -`로 표준 입력을 전달할 수 있으며, 일반 PR에서 `--base`를 생략하면 기본 브랜치를 자동 탐지한다.)
 
 출력 JSON에서 아래 항목을 확인해 해소한다.
-- `mentioned_not_in_diff`: 본문에 적었지만 실제 diff에 없는 경로(오래된 설명, 오타, 중간 커밋 잔재)를 수정한다.
-- `unmentioned_areas` / `unmentioned_changed_files`: diff에 있는 주요 동작·설정·스키마 변경 중 본문에서 누락된 영역이 없는지 점검한다.
-- `checked_boxes`: 체크 표시(`- [x]`)된 항목이 모두 실제로 실행·확인된 사실인지 재확인한다.
+- `path_alignment.mentioned_not_in_diff`: 본문에 적었지만 실제 diff에 없는 경로(오래된 설명, 오타, 중간 커밋 잔재)를 수정한다.
+- `path_alignment.unmentioned_areas`, `path_alignment.unmentioned_changed_files`: diff에 있는 주요 동작·설정·스키마 변경 중 본문에서 누락된 영역이 없는지 점검한다.
+- `checkboxes.checked`: 체크 표시(`- [x]`)된 항목이 모두 실제로 실행·확인된 사실인지 재확인한다.
 - `secret_warnings`: 토큰·키·민감 문자열이 본문에 섞였다면 즉시 제거한다.
-- `small_cls`: `size_hint`가 `oversized_check`이면 분할·Stacked PR 전환 가능성 또는 예외 사유를 안내한다.
+- `small_cls.size_hint`: `oversized_check`이면 분할·Stacked PR 전환 가능성 또는 예외 사유를 안내한다.
 
 스크립트를 실행할 수 없는 환경이라면 `git diff --name-status <base>...HEAD`와 동일한 항목을 직접 대조한다.
 
 ### 5단계. Cut 패스와 재작업 갱신
-- **Cut 패스**: 리뷰어의 의사결정에 기여하지 않는 문장을 덜어낸다. 한계와 검증은 머지 여부를 바꿀 수 있는 것만 본문에 남기고, 나머지는 사용자에게 하는 보고에만 적는다. 같은 사실을 두 섹션에 적지 않는다. diff 나열, 브랜치 작업 히스토리 서술("처음엔 A로 했다가 리뷰 후 B로 바꿈"), 자화자찬("robust/clean"), 중복 진술을 삭제한다([Review Guide 및 검증 가이드](references/review-guide.md)).
+- **Cut 패스**: 리뷰어의 의사결정에 기여하지 않는 문장을 덜어낸다. 한계와 검증은 머지 여부를 바꿀 수 있는 것만 본문에 남기고, 나머지는 사용자에게 하는 보고에만 적는다. 같은 사실을 두 섹션에 적지 않는다. diff 나열, 테스트 이름 목록, 브랜치 작업 히스토리("처음엔 A로 했다가 리뷰 후 B로 바꿈"), 자화자찬("robust/clean"), 에이전트 서명을 지운다.
 - **재작업(Rework / force-push) 갱신**: 리뷰 반영이나 리베이스로 브랜치가 바뀌면 하단에 수정 로그를 쌓지 않고 **현재 diff 기준으로 본문 전체를 최신화**한 뒤 4단계 검증을 다시 통과시킨다.
 
 ## 초안과 발행의 분리

@@ -1,8 +1,6 @@
 ---
 name: write-issue
 description: "Draft or refine an issue ticket for GitHub Issues, Linear, Jira, or other trackers around the problem, a checkable proposal, and the constraints that must hold. Use this skill whenever the user asks to create, file, rewrite, or structure a bug report, feature request, chore, or tech-debt ticket—even if they only share raw notes, error logs, or a rough problem statement. Do not use for PR descriptions, code reviews, PRDs, or ADRs."
-metadata:
-  version: "0.4.0"
 ---
 
 # 이슈 티켓 작성 가이드
@@ -58,7 +56,7 @@ metadata:
 
 ## Reproduction
 
-<문제를 보여 주는 가장 작은 코드나 번호를 매긴 절차, 이어서 실제 결과. 필요하면 버전과 환경.>
+<버그가 나는 데 필요한 버전, 설정, 데이터. 이어서 그대로 따라 할 수 있는 가장 작은 코드나 번호를 매긴 절차와 실제 결과.>
 
 ## Expected behavior
 
@@ -70,6 +68,7 @@ metadata:
 ```
 
 - 첫 문단만 읽어도 문제를 알 수 있어야 한다.
+- 재현 절차는 로컬이나 테스트 환경에서 직접 따라 해서 같은 결과가 나오는지 확인한다. 받은 명령과 스크립트는 먼저 읽는다. 결제, 삭제, 메시지 발송처럼 실제로 영향을 주거나 비밀 값이 필요하거나 무엇을 하는지 알 수 없으면 실행하지 않고 그 이유를 적는다. 특정 조건에서만 나면 나지 않는 경우도 적는다. 재현하지 못했으면 절차를 지어내지 말고, 관찰한 것(시각, 빈도, 로그, 환경)과 더 확인할 것을 적는다.
 - "Out of scope" 섹션은 두지 않는다. 작업자가 쉽게 넘어갈 만한 범위가 있으면 관련된 곳에 한 줄로 적는다.
 - 제안과 결정된 사항을 구분한다. 정해지지 않은 것을 정해진 것처럼 쓰지 않는다.
 
@@ -80,10 +79,8 @@ metadata:
 - 조회할 수 없으면 초안 **본문과 따로** 메타데이터 요약을 붙이고, 모르는 값은 추측하지 않고 `[확인 필요]`로 남긴다.
 
 ### 4단계. 마무리 점검
-- 출력은 직접 실행해 얻은 것만 쓴다. 버전과 이슈 번호가 실제인지 확인하고, 확인하지 못한 것은 그렇게 밝힌다.
 - 토큰, 비밀번호, 개인정보, 비공개 경로를 지운다.
 - 다른 저장소의 이슈는 전체 URL로 링크한다.
-- 새 정보가 없는 문장을 덜어낸다.
 
 ## 초안과 발행의 분리
 이슈는 작업의 기준이 되므로 **먼저 초안을 보여 주고, 승인받은 뒤에** 만들거나 수정한다. 처음부터 등록해 달라고 한 경우도 같다. 승인받은 뒤 내용이 달라지면 바뀐 부분을 다시 확인받는다.
