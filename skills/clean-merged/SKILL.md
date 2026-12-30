@@ -14,7 +14,7 @@ compatibility: "Requires git and an authenticated gh CLI."
 git for-each-ref refs/heads --format='%(objectname) %(refname:short) %(worktreepath)' |
 while read -r commit branch path; do
   gh pr list --state merged --head "$branch" --json number,headRefOid --jq \
-    ".[] | \"#\(.number) \(if .headRefOid == \"$commit\" then \"같음\" else \"다름\" end) $branch $path\"" < /dev/null
+    ".[] | \"#\(.number) \(if .headRefOid == \"$commit\" then \"같음\" else \"다름\" end) $commit $branch $path\"" < /dev/null
 done
 ```
 
@@ -31,7 +31,14 @@ done
 
 ## 3. 지우기
 
-`git worktree remove`를 `--force` 없이 실행하고, 성공하면 로컬 브랜치를 지운다. Git이 거부하면 우회하지 않고 남긴다. 스쿼시 머지된 브랜치는 `git branch -d`가 거부하므로, 위 조건을 확인한 브랜치에는 `-D`를 쓴다.
+확인하는 동안 다른 세션이 커밋했을 수 있으므로, 지우기 직전마다 브랜치가 1단계에서 확인한 커밋 그대로인지 다시 본다.
+
+```bash
+test "$(git rev-parse refs/heads/<브랜치>)" = <커밋> && git worktree remove <경로>
+test "$(git rev-parse refs/heads/<브랜치>)" = <커밋> && git branch -D <브랜치>
+```
+
+커밋이 달라졌거나 Git이 거부하면 우회하지 않고 남긴다. worktree를 지우지 못했으면 브랜치도 지우지 않는다. 스쿼시 머지된 브랜치는 `-d`가 거부하므로 `-D`를 쓴다.
 
 ## 4. 알리기
 
