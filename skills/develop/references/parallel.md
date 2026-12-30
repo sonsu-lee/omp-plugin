@@ -11,8 +11,15 @@
 
 ## 2. 나눠서 구현한다
 
-`eval`에서 모듈마다 `agent(..., isolated=True, apply=False, merge=False)`로 띄운다. 결과가 바로 합쳐지지 않고 패치로 남는다. 각 작업에는 다음을 적는다.
+기준 커밋에서 모듈마다 worktree를 만들고 의존성을 설치한 뒤, `task`로 모듈마다 하나씩 띄운다. `isolated`는 쓰지 않는다. 세션을 시작한 체크아웃을 복사하므로 작업 브랜치의 기준 커밋이 빠진다.
 
+```bash
+git worktree add --detach ../<저장소>-payment <기준 커밋>
+```
+
+각 작업에는 다음을 적는다.
+
+- 작업 폴더의 절대 경로. 그 폴더 밖의 파일은 바꾸지 않고, 커밋하지 않는다.
 - 담당 파일. 두 작업이 같은 파일을 맡지 않게 한다.
 - 바꾸면 안 되는 파일: 인터페이스와 완료 테스트.
 - 지켜야 할 동작과 통과해야 할 모듈 테스트.
@@ -26,12 +33,15 @@
 
 ## 3. 패치를 확인하고 합친다
 
-패치마다 저장소에서 실행한다. 경로는 저장소 루트 기준이다.
+모듈의 worktree에서 패치를 뽑고, 작업 브랜치의 worktree에서 확인한다. `--owned`와 `--locked`의 경로는 저장소 루트 기준이다.
 
 ```bash
+git -C ../<저장소>-payment add -A
+git -C ../<저장소>-payment diff --cached --binary <기준 커밋> > /tmp/payment.patch
+
 node <이 스킬 폴더>/scripts/check-patch.ts --base <기준 커밋> \
   --owned src/payment --locked src/contract.ts --locked tests/checkout.test.ts \
-  payment.patch
+  /tmp/payment.patch
 ```
 
 | 결과 | 처리 |
@@ -40,7 +50,7 @@ node <이 스킬 폴더>/scripts/check-patch.ts --base <기준 커밋> \
 | 인터페이스나 완료 테스트가 바뀜 | 적용하지 않고 4번으로 간다 |
 | 담당 밖 파일이 바뀜 | 적용하지 않고 이유를 확인한다 |
 
-모두 합친 뒤 더미가 남지 않았는지 확인하고 완료 테스트를 돌린다.
+모두 합친 뒤 더미가 남지 않았는지 확인하고 완료 테스트를 돌린다. 모듈의 worktree와 패치 파일은 지운다.
 
 ## 4. 인터페이스를 바꿔야 할 때
 
