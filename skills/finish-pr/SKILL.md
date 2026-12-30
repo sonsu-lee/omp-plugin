@@ -1,6 +1,6 @@
 ---
 name: finish-pr
-description: "Bring one of the user's open pull requests to a mergeable state in a single pass: resolve conflicts, judge and answer review comments, and fix CI failures the PR caused; for a merged PR, remove its worktree and branch. Use this skill when the user runs /pr or asks to handle review feedback, conflicts, or failing checks on their own PR, such as '리뷰 반영해줘' or 'fix the conflicts on #42'. Do not use for opening a PR, reviewing someone else's PR, or merging."
+description: "Bring one of the user's open pull requests to a mergeable state in a single pass: resolve conflicts, judge and answer review comments, and fix CI failures the PR caused. Use this skill when the user runs /pr or asks to handle review feedback, conflicts, or failing checks on their own PR, such as '리뷰 반영해줘' or 'fix the conflicts on #42'. Do not use for opening a PR, reviewing someone else's PR, merging, or cleaning up after a merge."
 compatibility: "Requires git and an authenticated gh CLI."
 ---
 
@@ -10,7 +10,7 @@ PR 하나의 충돌, 리뷰, CI를 한 번 처리한다. 새 리뷰를 기다리
 
 ## 1. 상태 모으기
 
-작성자가 사용자가 아니면 알리고 멈춘다. 머지됐으면 [머지된 PR 정리](#머지된-pr-정리)만 한다.
+작성자가 사용자가 아니거나 PR이 열려 있지 않으면 알리고 멈춘다. 머지된 PR은 `/clean`으로 정리한다고 알린다.
 
 PR 브랜치의 worktree가 이미 있으면 거기서 작업하고, 없으면 `omp worktree add`로 만든다. 원격에만 있는 커밋은 먼저 가져온다. 이 작업과 무관한 커밋하지 않은 변경이 있으면 알리고 멈춘다.
 
@@ -53,13 +53,3 @@ query($owner: String!, $repo: String!, $pr: Int!, $endCursor: String) {
 ## 4. 알리기
 
 충돌, 리뷰, CI의 지금 상태와 고치지 않은 지적의 이유를 짧게 적는다. 남은 일이 없으면 머지할 수 있다고 알린다.
-
-## 머지된 PR 정리
-
-아래를 모두 확인한 것만 지운다. 하나라도 다르면 남기고 이유를 알린다.
-
-- worktree에 커밋하지 않은 변경이 없다.
-- 로컬 브랜치의 마지막 커밋이 PR의 `headRefOid`와 같다. 다르면 올리지 않은 커밋이 있다는 뜻이다.
-- 이 브랜치를 base로 쓰는 열린 PR이 없다.
-
-`git worktree remove`를 `--force` 없이 실행한 뒤 로컬 브랜치를 지운다. 스쿼시 머지된 브랜치는 `git branch -d`가 거부하므로, 위 조건을 확인한 뒤 `-D`를 쓴다. 원격 브랜치는 그대로 둔다.

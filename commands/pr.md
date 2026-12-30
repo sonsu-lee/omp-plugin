@@ -1,5 +1,5 @@
 ---
-description: 올려 둔 PR의 충돌, 리뷰, CI를 한 번 처리하고 머지된 PR은 정리
+description: 올려 둔 PR의 충돌, 리뷰, CI를 한 번 처리
 argument-hint: "[PR 번호]"
 ---
 
