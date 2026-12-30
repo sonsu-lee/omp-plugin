@@ -11,47 +11,8 @@ permissions:
   pull-requests: write
 
 jobs:
-  review:
-    # 리뷰마다 API 비용이 들어서 저장소 주인만 시작할 수 있다. PR을 ready로
-    # 올리거나 PR에 `/ocr` 댓글을 달면 돈다.
-    if: |
-      github.actor == github.repository_owner && (
-        (github.event.issue.pull_request && github.event.comment.body == '/ocr') ||
-        (github.event.pull_request && !github.event.pull_request.draft)
-      )
-    runs-on: ubuntu-latest
-    timeout-minutes: 60
-    concurrency: ocr-${{ github.event.pull_request.number || github.event.issue.number }}
-    steps:
-      # 댓글 이벤트에는 PR의 커밋 정보가 없다.
-      - name: Resolve pull request
-        id: pr
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PR_URL: ${{ github.event.pull_request.html_url || github.event.issue.html_url }}
-        run: |
-          gh pr view "$PR_URL" --json baseRefName,headRefOid \
-            --jq '"base_ref=\(.baseRefName)", "head_sha=\(.headRefOid)"' >> "$GITHUB_OUTPUT"
-
-      - uses: alibaba/open-code-review@e5fa828b46402260be812065b284e84211358f4e # v1.15.2
-        with:
-          # 비워 두면 최신 버전이 설치된다. 위 버전과 함께 올린다.
-          ocr_version: 1.15.2
-          base_ref: ${{ steps.pr.outputs.base_ref }}
-          head_sha: ${{ steps.pr.outputs.head_sha }}
-          llm_url: https://api.anthropic.com/v1/messages
-          llm_auth_token: ${{ secrets.ANTHROPIC_API_KEY }}
-          llm_auth_header: x-api-key
-          llm_model: claude-opus-5-6
-          llm_use_anthropic: true
-          # 기본값은 thinking을 끄는데 Opus 5.6이 이를 거부한다.
-          llm_extra_body: '{}'
-          language: Korean
-          background: ${{ github.event.pull_request.title || github.event.issue.title }}
-          # 다시 리뷰할 때 같은 줄에 댓글을 또 달지 않는다.
-          incremental: 'true'
-          incremental_overlap_mode: inclusive_iou
-          incremental_overlap_threshold: '0.5'
-          # 폭주를 막는 용도다. Opus 5.6에서는 한도에 닿으면 지적이 사라질 수
-          # 있다: https://github.com/alibaba/open-code-review/pull/2407
-          max_tokens_budget: 2000000
+  ocr:
+    # 누가 시작할 수 있는지, 모델, 한도는 공통 워크플로에서 정한다.
+    uses: sonsu-lee/.github/.github/workflows/ocr-review.yml@main
+    secrets:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
