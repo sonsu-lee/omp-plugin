@@ -1,7 +1,7 @@
 ---
 name: finish-pr
 description: "Bring one of the user's open pull requests to a mergeable state in a single pass: resolve conflicts, judge and answer review comments, and fix CI failures the PR caused. Use this skill when the user runs /pr or asks to handle review feedback, conflicts, or failing checks on their own PR, such as '리뷰 반영해줘' or 'fix the conflicts on #42'. Do not use for opening a PR, reviewing someone else's PR, merging, or cleaning up after a merge."
-compatibility: "Requires git and an authenticated gh CLI."
+compatibility: "Requires omp, git, and an authenticated gh CLI."
 ---
 
 # 올린 PR 마무리하기
@@ -12,7 +12,7 @@ PR 하나의 충돌, 리뷰, CI를 한 번 처리한다. 새 리뷰를 기다리
 
 작성자가 사용자가 아니거나 PR이 열려 있지 않으면 알리고 멈춘다. 머지된 PR은 `/clean`으로 정리한다고 알린다.
 
-PR 브랜치의 worktree가 이미 있으면 거기서 작업하고, 없으면 `omp worktree add`로 만든다. 원격에만 있는 커밋은 먼저 가져온다. 이 작업과 무관한 커밋하지 않은 변경이 있으면 알리고 멈춘다.
+원격에만 있는 커밋을 먼저 가져온다. PR 브랜치의 worktree가 이미 있으면 거기서 작업하고, 없으면 `omp worktree add`로 만든다. 이 작업과 무관한 커밋하지 않은 변경이 있으면 알리고 멈춘다.
 
 충돌, CI, 리뷰 본문, 일반 댓글, 해결되지 않은 스레드를 모두 읽은 다음 고치기 시작한다. `gh pr view`에는 스레드의 해결 여부가 없으므로 따로 조회한다.
 
@@ -37,11 +37,14 @@ query($owner: String!, $repo: String!, $pr: Int!, $endCursor: String) {
 
 ## 2. 고치기
 
-1. **충돌:** PR의 base 위로 리베이스한다. 스택의 부모가 머지되거나 리베이스됐으면 `git rebase --onto <새 base> <이 브랜치가 갈라져 나온 옛 부모 커밋>`으로 이 PR의 커밋만 옮긴다. 부모가 머지됐으면 PR의 base도 바꾼다. 양쪽이 바꾼 의도를 모두 살리고, 둘 중 하나를 골라야 하면 묻는다.
-2. **리뷰:** 지적을 모두 모아 `develop` 스킬의 `references/check.md` 기준으로 나눈다. 맞는 지적은 한 번에 고치고, 틀렸거나 범위 밖이면 고치지 않는다. 누가 말했는지가 아니라 확인한 결과로 정한다.
-3. **CI:** 이 PR 때문에 실패한 것만 고친다. base에서도 실패하면 알리기만 한다.
+1. **충돌**: PR의 base 위로 리베이스한다. 양쪽이 바꾼 의도를 모두 살리고, 둘 중 하나를 골라야 하면 묻는다.
+   - 스택의 부모가 머지됐거나 리베이스돼 옛 부모 커밋이 새 base에 없으면 `git rebase --onto <새 base> <이 브랜치가 갈라져 나온 옛 부모 커밋>`으로 이 PR의 커밋만 옮긴다. 부모가 머지됐으면 PR의 base도 바꾼다.
+2. **리뷰**: 지적을 모두 모아 `develop` 스킬의 `references/check.md` 기준으로 나눈다. 맞는 지적은 한 번에 고치고, 틀렸거나 범위 밖이면 고치지 않는다. 누가 말했는지가 아니라 확인한 결과로 정한다.
+3. **CI**: 이 PR 때문에 실패한 것만 고친다. base에서도 실패하면 알리기만 한다.
 
-프로젝트 검사를 통과하면 커밋하고 푸시한다. 리베이스했을 때만 `--force-with-lease`를 쓴다. 푸시한 뒤 CI를 한 번 기다린다. 또 실패하면 한 번 더 고치고, 그래도 실패하면 멈추고 알린다.
+프로젝트 검사를 통과하면 커밋하고 푸시한다. 리베이스했을 때만 `--force-with-lease`를 쓴다.
+
+푸시한 뒤 `gh pr checks --watch`로 CI가 끝날 때까지 기다린다. 올린 직후라 검사가 없다고 나오면 잠시 뒤 다시 보고, CI가 없는 저장소면 넘어간다. 이 PR 때문에 실패했으면 한 번 더 고쳐 푸시하고 기다린다. 그래도 실패하거나 base에서도 실패하면 멈추고 알린다.
 
 ## 3. 답하기
 
