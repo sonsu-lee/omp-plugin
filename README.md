@@ -51,3 +51,6 @@ omp plugin link ~/dev/projects/omp-plugin
 - [ponytail](https://github.com/DietrichGebert/ponytail)
 - [mattpocock/skills](https://github.com/mattpocock/skills)
 - [안 봐도 뻔한 우선순위 큐처럼](https://saengmotmi.netlify.app/article/i-dont-read-priority-queues/)
+- [코딩하는 기술사](https://www.youtube.com/@codingpe): 아키텍처를 정하는 순서
+
+실무 사례의 출처는 `skills/develop/references/cases.md`의 항목마다 있습니다.
