@@ -75,6 +75,8 @@ description: "Draft or refine an issue ticket for GitHub Issues, Linear, Jira, o
   > - where its UI is rendered and what runs in production
   > - whether it needs a database and Docker
   >
+  > It should mark the default, and give a coding agent enough to choose for a request like "a blog" or "an internal tool with a login".
+  >
   > A template should not be added without a description, and the README and the CLI must not get out of sync.
 - 재현 순서는 로컬이나 테스트 환경에서 직접 따라 해 같은 결과가 나오는지 확인한다.
   - 받은 명령과 스크립트는 실행하기 전에 먼저 읽는다. 결제, 삭제, 메시지 발송처럼 실제로 영향을 주거나, 비밀 값이 필요하거나, 무엇을 하는지 알 수 없으면 실행하지 않고 그 이유를 적는다.
