@@ -3,7 +3,7 @@
   "rules": [
     {
       "path": "{skills,commands,rules}/**/*.md",
-      "rule": "이 파일은 에이전트가 그대로 따르는 지시문이다.\n- 다른 스킬, 커맨드, 규칙이나 `AGENTS.md`와 지시가 충돌하는가\n- `description`이 엉뚱한 요청에 스킬을 켜거나, 필요한 요청을 놓치는가\n- 적힌 명령, 옵션, 경로, 스킬 이름이 실제로 있는가\n- 되돌리기 어렵거나 남에게 보이는 일을 하기 전에 멈추거나 묻는 조건이 빠졌는가",
+      "rule": "REVIEW.md",
       "merge_system_rule": true
     }
   ]
