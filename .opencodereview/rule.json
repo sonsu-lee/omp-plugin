@@ -2,7 +2,7 @@
   "include": ["**/*.md"],
   "rules": [
     {
-      "path": "{skills,commands,rules}/**/*.md",
+      "path": "{skills,commands,agents,rules}/**/*.md",
       "rule": "REVIEW.md",
       "merge_system_rule": true
     }

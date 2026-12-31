@@ -1,6 +1,6 @@
 # 리뷰 기준
 
-`skills/`, `commands/`, `rules/`의 Markdown은 에이전트가 그대로 따르는 지시문이다. 아래를 본다.
+`skills/`, `commands/`, `agents/`, `rules/`의 Markdown은 에이전트가 그대로 따르는 지시문이다. 아래를 본다.
 
 - 다른 스킬, 커맨드, 규칙이나 `AGENTS.md`와 지시가 충돌하는가
 - `description`이 엉뚱한 요청에 스킬을 켜거나, 필요한 요청을 놓치는가

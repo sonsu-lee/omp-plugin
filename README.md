@@ -9,6 +9,7 @@
 /dev
 /pr 42
 /clean
+/bugs src/payment
 ```
 
 | 커맨드 | 언제 | 하는 일 |
@@ -16,6 +17,7 @@
 | `/dev` | 작업을 시작할 때 | 구현해서 draft PR을 올리고 첫 CI까지 확인 |
 | `/pr` | 올린 PR에 리뷰, 충돌, CI 실패가 생겼을 때 | 한 번에 모아 처리 |
 | `/clean` | 머지한 뒤 | 머지된 PR의 worktree와 로컬 브랜치를 모두 찾아 정리 |
+| `/bugs` | 이미 있는 코드가 미덥지 않을 때 | 버그 후보를 넓게 찾아 영향이 큰 15개까지 검증하고, 나머지는 미검증으로 구분 |
 
 `/dev`에 아무것도 적지 않으면 지금까지 대화에서 합의한 내용으로 시작합니다. 커맨드 없이 "issue://204 작업해서 PR 올려줘"라고 해도 됩니다. 리뷰나 충돌이 없으면 `/pr`은 건너뛰고 머지하면 됩니다.
 
@@ -45,8 +47,11 @@ omp plugin link ~/dev/projects/omp-plugin
 | `write-pr` | PR 제목과 본문 작성 |
 | `git-conventions` | 브랜치 이름과 커밋 나누기 |
 | `review-pr` | 다른 사람의 PR 리뷰 |
+| `find-bugs` | 이미 있는 코드에서 버그 찾기 |
 | `design-ui` | 화면 디자인 |
 | `review-ui` | 화면 검토 |
+
+`agents/bug-judge.md`는 `find-bugs`가 찾은 후보를 반박하는 읽기 전용 에이전트입니다. `modelRoles`의 `review` 모델을 쓰고, 없으면 `slow`를 씁니다. 후보는 omp에 들어 있는 `scout`가 찾습니다.
 
 `rules/readable-top.md`는 모든 세션에 적용됩니다. 길어지면 다른 지시가 묻히므로 세 줄을 넘기지 않습니다.
 
