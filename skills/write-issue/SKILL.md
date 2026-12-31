@@ -63,7 +63,21 @@ description: "Draft or refine an issue ticket for GitHub Issues, Linear, Jira, o
 <코드나 테스트로 확인한 원인만. 추측이면 이 섹션을 넣지 않는다.>
 ```
 
-- 첫 문단만 읽어도 문제를 알 수 있어야 한다.
+- 첫 문단만 읽어도 문제를 알 수 있어야 한다. "불편하다"처럼 요약하지 말고 어떤 상황에서 무엇이 안 되는지 쓴다. 이어서 무엇이 되면 좋겠는지 쓴다. 정하지 않은 것은 제안으로, 이미 정한 것과 제약은 분명하게 쓴다.
+- 언제 몇 번 겪었는지, 어떻게 조사했는지는 재현에 필요하거나 재현하지 못했을 때만 적는다. 제약은 줄이지 않는다.
+- 짧으면 섹션 제목 없이 이어 쓴다. 아래는 사용자가 고른 글이다. 구성을 베끼지 말고 말하는 방식만 따른다.
+
+  > `templates create --help` only lists template names, so you have to open the README to choose one. A coding agent running the CLI has nothing to go on either.
+  >
+  > It would help if `templates list` showed, for each template:
+  >
+  > - what it is good for
+  > - where its UI is rendered and what runs in production
+  > - whether it needs a database and Docker
+  >
+  > It should mark the default, and give a coding agent enough to choose for a request like "a blog" or "an internal tool with a login".
+  >
+  > A template should not be added without a description, and the README and the CLI must not get out of sync.
 - 재현 순서는 로컬이나 테스트 환경에서 직접 따라 해 같은 결과가 나오는지 확인한다.
   - 받은 명령과 스크립트는 실행하기 전에 먼저 읽는다. 결제, 삭제, 메시지 발송처럼 실제로 영향을 주거나, 비밀 값이 필요하거나, 무엇을 하는지 알 수 없으면 실행하지 않고 그 이유를 적는다.
   - 특정 조건에서만 나면 나지 않는 경우도 함께 적는다.
