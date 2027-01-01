@@ -76,4 +76,4 @@ compatibility: "Requires the standalone omp binary, git, and an authenticated gh
 - 원하는 결과마다 무엇으로 확인했는지
 - CI 결과, 직접 정한 것, 확인하지 못한 것, 아직 돌지 않은 리뷰. 다른 선택지나 바꾸는 방법을 함께 적을 때는 실제로 가능한지 확인한다
 - 작업하다 나온 다른 목적의 일은 이슈 초안으로
-- PR 목록에 이 PR에 기대는 PR이 있으면 [split.md](references/split.md)대로 탭을 열고 알린다. 열 조건을 채우지 못했으면 여는 명령만 알린다
+- PR 목록에 이 PR에 기대는 PR이 있으면, 4단계를 문제없이 마쳤을 때 [split.md](references/split.md)대로 탭을 열고 알린다. 마치지 못했으면 여는 명령만 알린다
