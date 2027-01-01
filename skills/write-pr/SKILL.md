@@ -67,7 +67,7 @@ PR 본문은 **diff만 봐서는 알 수 없는 맥락**을 리뷰어에게 가�
 
 ## 5. diff와 대조하기
 
-초안을 쓰거나 고친 뒤 `git diff --name-status <base>...HEAD`와 본문을 대조한다.
+초안을 쓰거나 고친 뒤 `git -c core.quotePath=false diff --name-status <base>...HEAD`와 본문을 대조한다.
 
 - 본문에만 있는 경로가 오래된 설명, 오타, 중간 커밋의 잔재면 고친다.
 - diff에 있는 주요 동작, 설정, 스키마 변경이 본문에서 빠지지 않았는지 본다.

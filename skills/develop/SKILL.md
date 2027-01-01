@@ -59,7 +59,7 @@ compatibility: "Requires the standalone omp binary, git, and an authenticated gh
 4. 최종 커밋에서 아래 스크립트를 돌린다. `<PR base>`는 실제 PR의 base이고, 스택 PR이면 바로 아래 부모 브랜치다.
 
    ```bash
-   BUN_BE_BUN=1 omp <이 스킬 폴더>/scripts/check-patch.ts --base <PR base>
+   BUN_BE_BUN=1 omp --config=/dev/null <이 스킬 폴더>/scripts/check-patch.ts --base <PR base>
    ```
 
    커밋하지 않은 변경 가운데 이 작업의 것이 없는지 확인하고, 작업과 무관한 변경은 건드리지 않고 알린다. 그 밖에 표시된 항목(공개 선언, 의존성, 삭제·건너뛴 테스트 등)은 요청에 필요한 변경인지 확인한다.
