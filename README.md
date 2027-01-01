@@ -25,6 +25,8 @@ omp plugin install github:sonsu-lee/omp-plugin
 | [`/clean`](#clean) | 머지한 뒤 | 머지된 PR의 worktree와 로컬 브랜치 정리 |
 | [`/bugs`](#bugs) | 이미 있는 코드가 미덥지 않을 때 | 버그 후보를 찾아 검증 |
 
+무엇을 만들지 아직 정하지 않았으면 "이런 기능을 생각 중인데 같이 정리하자"처럼 말하면 됩니다. 결정할 것을 질문으로 정하고, 필요한 사실을 조사한 뒤, 이슈와 PR을 어떻게 나눌지 초안으로 보여 줍니다.
+
 ### `/dev`
 
 ```text
@@ -66,7 +68,7 @@ omp plugin install github:sonsu-lee/omp-plugin
 
 ## 스킬
 
-커맨드가 쓰는 스킬입니다. 커맨드 없이 말로 요청해도 상황에 맞는 스킬이 쓰입니다.
+커맨드 없이 말로 요청해도 상황에 맞는 스킬이 쓰입니다.
 
 | 스킬 | 하는 일 |
 | --- | --- |
@@ -75,7 +77,9 @@ omp plugin install github:sonsu-lee/omp-plugin
 | [`clean-merged`](skills/clean-merged/SKILL.md) | 머지된 PR의 worktree와 로컬 브랜치 정리 |
 | [`find-bugs`](skills/find-bugs/SKILL.md) | 이미 있는 코드에서 버그 찾기 |
 | [`simplify-code`](skills/simplify-code/SKILL.md) | 필요 없는 코드 덜어내기 |
-| [`write-issue`](skills/write-issue/SKILL.md) | 이슈 초안 작성 |
+| [`grill`](skills/grill/SKILL.md) | 무엇을 만들지 질문으로 정하기 |
+| [`research`](skills/research/SKILL.md) | 결정에 필요한 사실을 1차 자료에서 확인 |
+| [`write-issue`](skills/write-issue/SKILL.md) | 이슈 초안 작성, 이슈와 PR 나누기 |
 | [`write-pr`](skills/write-pr/SKILL.md) | PR 제목과 본문 작성 |
 | [`git-conventions`](skills/git-conventions/SKILL.md) | 브랜치 이름과 커밋 나누기 |
 | [`review-pr`](skills/review-pr/SKILL.md) | 다른 사람의 PR 리뷰 |
@@ -109,3 +113,5 @@ omp plugin link ./omp-plugin
 ## 라이선스
 
 [MIT](LICENSE)
+
+`grill`은 Matt Pocock의 [`grilling`](https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md)([MIT](https://github.com/mattpocock/skills/blob/main/LICENSE), Copyright (c) 2026 Matt Pocock)을 바탕으로 고쳐 썼습니다.
