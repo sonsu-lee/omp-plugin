@@ -105,3 +105,13 @@ omp plugin link ./omp-plugin
 - `readable-top`은 세 줄을 넘기지 않습니다. 길어지면 다른 지시가 묻힙니다.
 - 기계로 잡을 수 있는 것은 린트에, 특정 프로젝트의 규칙은 그 저장소에 둡니다.
 - 리뷰 도구는 정하지 않습니다. 사용자의 `AGENTS.md`나 프로젝트 규칙을 따릅니다.
+
+## 라이선스
+
+[MIT](LICENSE)
+
+원칙은 아래 프로젝트에서 생각을 가져와 새로 썼습니다. 모두 MIT 라이선스입니다.
+
+- [pstack](https://github.com/cursor/plugins/tree/main/pstack): Copyright (c) 2026 Lauren Tan
+- [ponytail](https://github.com/DietrichGebert/ponytail): Copyright (c) 2026 DietrichGebert
+- [mattpocock/skills](https://github.com/mattpocock/skills): Copyright (c) 2026 Matt Pocock
