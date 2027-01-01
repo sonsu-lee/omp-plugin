@@ -1,6 +1,6 @@
 ---
 name: write-issue
-description: "Draft or refine an issue ticket for GitHub Issues, Linear, Jira, or other trackers around the problem, a checkable proposal, and the constraints that must hold. Use this skill whenever the user asks to create, file, rewrite, or structure a bug report, feature request, chore, or tech-debt ticket, or to split work into issues and PRs—even if they only share raw notes, error logs, or a rough problem statement. Do not use for PR descriptions, code reviews, PRDs, or ADRs."
+description: "Draft or refine an issue ticket for GitHub Issues, Linear, Jira, or other trackers around the problem, a checkable proposal, and the constraints that must hold. Use this skill whenever the user asks to create, file, rewrite, or structure a bug report, feature request, chore, or tech-debt ticket, or to split planned work into issues and PRs—even if they only share raw notes, error logs, or a rough problem statement. Do not use for splitting existing code or an open PR, PR descriptions, code reviews, PRDs, or ADRs."
 ---
 
 # 이슈 쓰기
@@ -10,7 +10,7 @@ description: "Draft or refine an issue ticket for GitHub Issues, Linear, Jira, o
 ## 원칙
 
 - **저장소 규칙과 언어를 먼저 따른다.** 저장소나 트래커에 이슈 템플릿(`.github/ISSUE_TEMPLATE/` 등), 라벨 체계, 작성 규칙이 있으면 이 스킬보다 우선한다. 언어는 이 저장소의 기존 이슈를 따르되, 사용자가 정하면 그 언어로 쓴다.
-- **결과나 제약이 정해지지 않았으면 `grill` 스킬로 먼저 정한다.** 이미 분명하면 묻지 않고 쓴다. 사용자가 미룬 것은 이슈에 질문으로 남긴다.
+- **정해지지 않은 결과나 제약은 지어내지 않는다.** plan 모드나 `develop` 작업 중에 쓰는 초안이면 `grill`을 부르지 않고 이슈에 질문으로 남긴다. 그 밖에는 `grill` 스킬로 먼저 정하고, 사용자가 미룬 것만 질문으로 남긴다. 이미 분명하면 바로 쓴다.
 - **구현 지시 대신 결과와 제약을 남긴다.** 이슈에 내부 구현 방식이나 금지 조항("X 방식은 절대 쓰지 마라")을 넣으면 구현하는 사람이나 에이전트가 그대로 따르려다 코드와 PR 전체가 어그러진다.
   - 확인할 수 있는 결과(보통 1~3개)와 깨지면 안 되는 것(보안, 데이터 정합성, 호환성, 운영 규칙)을 이유와 함께 적는다. 결과가 더 많으면 목적이 둘 이상 섞였는지 본다.
   - 글을 줄이거나 다시 쓸 때도 **제약은 하나도 빠뜨리지 않는다.** "같은 규칙을 쓴다"처럼 뭉뚱그리면 무엇을 지켜야 하는지 알 수 없다.
