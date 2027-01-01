@@ -1,6 +1,6 @@
 ---
 name: grill
-description: "Settle what to build by asking the user about the decisions that change the outcome, in rounds and with a recommended answer for each, before an issue or any code is written. Use this skill when the user says 'grill me', asks to think an idea through, or brings a request whose result or constraints are still open, such as '이런 기능 어떨까' or '뭘 만들지 같이 정리하자'. Do not use in plan mode, for a clear bug or a fully specified change, or for deciding how to implement something already settled."
+description: "Settle what to build by asking the user about the decisions that change the outcome, in rounds and with a recommended answer for each, before an issue or any code is written. Use this skill when the user says 'grill me', asks to think an idea through, or brings a request whose result or constraints are still open, such as '이런 기능 어떨까' or '뭘 만들지 같이 정리하자'. Do not use in plan mode, for a clear bug or a fully specified change, for a request to carry through to a PR such as /dev, or for deciding how to implement something already settled."
 ---
 
 # 질문으로 정하기
