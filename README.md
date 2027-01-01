@@ -38,7 +38,8 @@ omp plugin install github:sonsu-lee/omp-plugin
 
 아무것도 적지 않으면 지금까지 대화에서 합의한 내용으로 시작합니다. 커맨드 없이 "issue://204 작업해서 PR 올려줘"라고 해도 됩니다.
 
-- **큰 작업은 PR을 나눕니다.** 한 PR로 리뷰하기 어려우면 나눌 PR의 목록을 보여 주고 멈춥니다. 확인하면 목록을 이슈에 댓글로 남기고, PR마다 worktree와 [Tern](https://stencil.so/tern) 탭을 하나씩 엽니다. 앞 PR에 의존하는 PR의 탭은 앞 PR이 첫 CI까지 마친 뒤에 열립니다. Tern을 쓰지 않으면 직접 실행할 명령을 알려 줍니다.
+- **큰 작업은 PR을 나눕니다.** 한 PR로 리뷰하기 어려우면 나눌 PR의 목록을 보여 주고 멈춥니다. 확인하면 목록을 이슈에 적고, 이슈마다 worktree 하나에서 PR을 차례로 만듭니다. PR 하나를 마칠 때마다 멈추고 다음 명령을 알려 줍니다.
+- **방법이 여럿이면 계획부터 승인받습니다.** 에이전트가 plan 모드로 바꿔 계획을 보여 줍니다. 할 일이 분명하면 바로 만듭니다. 계획을 먼저 보고 싶으면 "계획부터 세워줘"라고 하면 됩니다.
 - **다른 목적의 일은 섞지 않습니다.** 작업 중에 발견하면 이슈 초안으로 보여 주고, 확인을 받은 뒤에 올립니다.
 - **본인 저장소의 PR은 묻지 않고 draft로 올립니다.**
 
@@ -86,10 +87,11 @@ omp plugin install github:sonsu-lee/omp-plugin
 | [`design-ui`](skills/design-ui/SKILL.md) | 화면 디자인 |
 | [`review-ui`](skills/review-ui/SKILL.md) | 화면 검토 |
 
-스킬 말고도 두 가지가 함께 설치됩니다.
+스킬 말고도 세 가지가 함께 설치됩니다.
 
 - [`bug-judge`](agents/bug-judge.md): `find-bugs`가 찾은 후보를 반박하는 읽기 전용 에이전트입니다. `modelRoles`의 `review` 모델을 쓰고, 없으면 `slow`를 씁니다.
 - [`readable-top`](rules/readable-top.md): 모든 세션에 적용되는 코드 작성 규칙입니다.
+- [`start-plan`](extensions/start-plan.ts): 계획이 필요할 때 에이전트가 plan 모드로 바꾸는 도구입니다. 대화형 터미널에서만 쓸 수 있습니다. 잘못 켜지면 `Alt+Shift+P`로 끕니다.
 
 ## 개발
 
