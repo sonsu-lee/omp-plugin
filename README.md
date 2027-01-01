@@ -109,9 +109,3 @@ omp plugin link ./omp-plugin
 ## 라이선스
 
 [MIT](LICENSE)
-
-원칙은 아래 프로젝트에서 생각을 가져와 새로 썼습니다. 모두 MIT 라이선스입니다.
-
-- [pstack](https://github.com/cursor/plugins/tree/main/pstack): Copyright (c) 2026 Lauren Tan
-- [ponytail](https://github.com/DietrichGebert/ponytail): Copyright (c) 2026 DietrichGebert
-- [mattpocock/skills](https://github.com/mattpocock/skills): Copyright (c) 2026 Matt Pocock
