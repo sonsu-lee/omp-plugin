@@ -14,7 +14,7 @@
 omp plugin install github:sonsu-lee/omp-plugin
 ```
 
-`git`과 로그인된 [`gh`](https://cli.github.com)가 필요합니다. macOS에서만 확인했습니다.
+[단독 실행 파일](https://omp.sh/docs/install)로 설치한 omp와 `git`, 로그인된 [`gh`](https://cli.github.com)가 필요합니다. macOS에서만 확인했습니다.
 
 ## 사용법
 
@@ -95,8 +95,6 @@ omp plugin install github:sonsu-lee/omp-plugin
 git clone https://github.com/sonsu-lee/omp-plugin.git
 omp plugin link ./omp-plugin
 ```
-
-스크립트는 단독 실행 파일로 설치된 omp에 포함된 Bun으로 실행합니다.
 
 무엇을 넣고 뺄지는 이렇게 정합니다.
 
