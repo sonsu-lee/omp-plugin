@@ -33,7 +33,7 @@
 omp plugin link ~/dev/projects/omp-plugin
 ```
 
-`git`, `gh`, Node.js 22.18 이상, Python 3가 필요합니다.
+`git`과 `gh`가 필요합니다. 스크립트는 단독 실행 파일로 설치한 omp에 들어 있는 Bun으로 실행하며, macOS에서만 확인했습니다.
 
 ## 구성
 

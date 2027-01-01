@@ -38,7 +38,7 @@ omp worktree add --detach ../<저장소>-payment <기준 커밋>
 git -C ../<저장소>-payment add -A
 git -C ../<저장소>-payment diff --cached --binary <기준 커밋> > /tmp/payment.patch
 
-node <이 스킬 폴더>/scripts/check-patch.ts --base <기준 커밋> \
+BUN_BE_BUN=1 omp --config=/dev/null <이 스킬 폴더>/scripts/check-patch.ts --base <기준 커밋> \
   --owned src/payment --locked src/contract.ts --locked tests/checkout.test.ts \
   /tmp/payment.patch
 ```

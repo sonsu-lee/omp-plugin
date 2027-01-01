@@ -1,8 +1,9 @@
 // 병렬 패치를 합치기 전. 담당 밖 파일이나 잠근 파일이 바뀌면 실패한다.
-//   node check-patch.ts --base <기준 커밋> --owned <경로> --locked <경로> <패치 파일>
+//   BUN_BE_BUN=1 omp --config=/dev/null check-patch.ts --base <기준 커밋> --owned <경로> --locked <경로> <패치 파일>
 // PR을 올리기 전. 다시 볼 변경을 표시만 한다.
-//   node check-patch.ts --base <PR base>
+//   BUN_BE_BUN=1 omp --config=/dev/null check-patch.ts --base <PR base>
 // --owned와 --locked는 여러 번 쓸 수 있고, 저장소 루트 기준의 git pathspec이다.
+// --config=/dev/null이 없으면 작업 중인 프로젝트의 bunfig.toml에 있는 preload가 먼저 실행된다.
 
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, rmSync } from 'node:fs';
