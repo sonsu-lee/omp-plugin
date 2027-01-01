@@ -15,16 +15,16 @@
 
 화면, API, DB 같은 층이 아니라 하나만 머지해도 동작하는 단위로 나눈다. 앞 PR에 기대지 않으면 기본 브랜치에서, 기대면 앞 PR의 브랜치에서 시작한다. 같은 곳을 고치는 PR도 기대는 것으로 본다.
 
-이슈에 목록이 없으면 `write-issue` 스킬의 형식으로 PR 목록을 보여 주고 멈춘다. 이슈 없이 시작했으면 이슈 초안도 함께 보여 준다. 확인받으면 이슈 맨 아래에 목록을 넣고 첫 PR을 맡는다. 이미 쓴 코드가 있으면 3번부터 한다.
+이슈에 목록이 없으면 `write-issue` 스킬의 형식으로 PR 목록을 보여 주고 멈춘다. 이슈 없이 시작했으면 이슈 초안도 함께 보여 준다. 확인받으면 이슈 맨 아래에, 남이 쓴 이슈면 댓글로 목록을 남기고 첫 PR을 맡는다. 이미 쓴 코드가 있으면 3번부터 한다.
 
-이슈에 목록이 있으면 다시 묻지 않는다. 어느 PR인지 적혀 있지 않으면 이슈를 언급한 PR의 제목, base, 상태를 목록과 비교해 아직 없는 첫 PR을 맡는다. 머지하지 않고 닫힌 PR은 다시 할지 묻는다.
+이슈나 요청에 목록이 있으면 다시 묻지 않는다. 어느 PR인지 적혀 있지 않으면 이슈를 언급한 PR의 제목, base, 상태를 목록과 비교해 아직 없는 첫 PR을 맡는다. 머지하지 않고 닫힌 PR은 다시 할지 묻는다.
 
 ```bash
-gh api 'repos/{owner}/{repo}/issues/204/timeline' --paginate --jq '.[] | select(.event == "cross-referenced" and .source.issue.pull_request) | .source.issue.html_url' |
-  xargs -n 1 gh pr view --json number,title,state,headRefName,baseRefName
+gh pr list --state all --limit 100 --search '<이슈 번호> in:body' --json number,title,state,headRefName,baseRefName,body \
+  --jq '.[] | select(.body | test("(#|issues/)<이슈 번호>\\b")) | del(.body)'
 ```
 
-PR을 마치고 남은 PR이 있으면 다음 PR과, 같은 worktree에서 `/new`를 한 뒤 입력할 명령을 알린다. "커밋까지만"처럼 사용자가 정한 것 가운데 이슈에 없는 것은 명령에 함께 적는다.
+PR을 마치고 남은 PR이 있으면 `/dev issue://204 PR 2`처럼 다음 명령을 알린다. 지금 세션이 이 worktree에서 시작했으면 `/new`를 한 뒤 입력하고, 아니면 `cd <worktree 절대 경로> && omp '/dev …'`로 연다. "커밋까지만"이나 아직 올리지 않은 앞 PR의 브랜치처럼 이슈와 PR에서 알 수 없는 것은 명령에 함께 적는다.
 
 - 목록을 바꿔야 하면 바꾼 목록을 확인받고 이슈를 고친다.
 - 이슈를 닫을 PR의 base가 기본 브랜치가 아니면 `Closes`가 동작하지 않을 수 있다. 머지한 뒤 이슈가 닫혔는지 확인하라고 알린다.
