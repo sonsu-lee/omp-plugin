@@ -1,7 +1,7 @@
 ---
 name: write-pr
-description: "Draft or refresh a reviewer-focused pull request title and description aligned with Google Small CLs, stacked PR workflows, repository merge strategies, and deterministic git diff verification. Use this skill whenever the user asks to write a PR description, fill out a PR template, prepare a branch or stacked PR for review, split an oversized PR, or update a PR body after rework—even if they only say 'open a PR' or 'put this up for review'. Do not use for writing issue tickets, reviewing someone else's PR, or standalone commit messages."
-compatibility: "Requires git and Python 3; publishing requires an authenticated gh CLI."
+description: "Draft or refresh a reviewer-focused pull request title and description aligned with Google Small CLs, stacked PR workflows, repository merge strategies, and the actual git diff. Use this skill whenever the user asks to write a PR description, fill out a PR template, prepare a branch or stacked PR for review, split an oversized PR, or update a PR body after rework—even if they only say 'open a PR' or 'put this up for review'. Do not use for writing issue tickets, reviewing someone else's PR, or standalone commit messages."
+compatibility: "Requires git; publishing requires an authenticated gh CLI."
 ---
 
 # PR 쓰기
@@ -27,7 +27,7 @@ PR 본문은 **diff만 봐서는 알 수 없는 맥락**을 리뷰어에게 가�
    - 로직을 바꿨는데 테스트가 빠졌거나 새 API를 호출하는 코드가 없는지도 함께 본다.
 2. **스택 PR이면** 직전 부모 브랜치를 먼저 확인한다.
    - `gh stack`, `gt`, `gs`, `jj` 같은 스택 도구가 있으면 그 도구로 현재 스택과 직전 부모 브랜치를 확인하고(`gh stack view` 등), 없으면 직전 부모 브랜치를 직접 찾는다.
-   - diff 확인과 뒤의 스크립트 대조는 `main`이 아니라 항상 **직전 부모 브랜치** 기준으로 해 이번 PR의 변경만 다룬다.
+   - diff 확인과 5번의 대조는 `main`이 아니라 항상 **직전 부모 브랜치** 기준으로 해 이번 PR의 변경만 다룬다.
 
 ## 2. 머지 방식에 맞춰 PR 제목 정하기
 
@@ -65,25 +65,14 @@ PR 본문은 **diff만 봐서는 알 수 없는 맥락**을 리뷰어에게 가�
 - 문장마다 지워 보고, 리뷰어의 머지 판단이 달라지지 않으면 뺀다. 3번에서 적으라고 한 것과 지켜야 할 조건은 남긴다.
 - 같은 사실을 두 곳에 적지 않는다. diff 나열, 테스트 이름 목록, 브랜치 작업 경과("처음엔 A로 했다가 리뷰 후 B로 바꿈"), 자화자찬("robust/clean"), 에이전트 서명을 지운다.
 
-## 5. 스크립트로 diff 대조하기
+## 5. diff와 대조하기
 
-초안을 쓰거나 고친 뒤, 본문이 실제 `git diff`와 맞는지 아래 스크립트로 대조한다.
+초안을 쓰거나 고친 뒤 `git diff --name-status <base>...HEAD`와 본문을 대조한다.
 
-```bash
-python3 <이 스킬 폴더>/scripts/check_pr_diff.py --base <base-or-parent-branch> --body <draft-file>
-```
-
-`--body -`로 표준 입력을 넘길 수 있고, 일반 PR에서 `--base`를 빼면 기본 브랜치를 자동으로 찾는다.
-
-출력 JSON에서 아래 항목을 보고 어긋난 곳을 고친다.
-
-- `path_alignment.mentioned_not_in_diff`: 본문에 적었지만 실제 diff에 없는 경로(오래된 설명, 오타, 중간 커밋 잔재)를 고친다.
-- `path_alignment.unmentioned_areas`, `path_alignment.unmentioned_changed_files`: diff에 있는 주요 동작, 설정, 스키마 변경 가운데 본문에서 빠진 영역이 없는지 본다.
-- `checkboxes.checked`: `[x]`로 표시한 항목이 모두 실제로 실행해 확인한 사실인지 다시 본다.
-- `secret_warnings`: 토큰, 키, 민감 문자열이 섞였다면 바로 지운다.
-- `small_cls.size_hint`: `oversized_check`이면 나누거나 스택 PR로 바꿀지, 아니면 예외 이유를 적을지 안내한다.
-
-스크립트를 실행할 수 없으면 `git diff --name-status <base>...HEAD`와 같은 항목을 직접 대조한다.
+- 본문에만 있는 경로가 오래된 설명, 오타, 중간 커밋의 잔재면 고친다.
+- diff에 있는 주요 동작, 설정, 스키마 변경이 본문에서 빠지지 않았는지 본다.
+- `[x]`로 표시한 항목이 모두 실제로 실행해 확인한 사실인지 다시 본다.
+- 토큰, 키, 민감 문자열이 섞였으면 바로 지운다.
 
 리뷰 반영이나 리베이스로 브랜치가 바뀌면 아래에 수정 이력을 쌓지 않는다. **현재 diff 기준으로 본문 전체를 다시 맞춘 뒤** 4번과 5번을 다시 거친다.
 

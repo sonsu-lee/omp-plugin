@@ -51,7 +51,7 @@ Google Engineering Practices의 [Small CLs 가이드](https://google.github.io/e
    3. #103 갱신 기능 플래그 켜기
    ```
 
-- **공통 기준**: 어떤 방식을 쓰든 아래 PR은 번호만 적지 말고 **무엇을 제공하는지 기능 단위로** 드러낸다. `git diff`와 `scripts/check_pr_diff.py`는 반드시 **직전 부모 브랜치(`--base <parent-branch>`)** 기준으로 돌린다.
+- **공통 기준**: 어떤 방식을 쓰든 아래 PR은 번호만 적지 말고 **무엇을 제공하는지 기능 단위로** 드러낸다. `git diff`는 반드시 **직전 부모 브랜치** 기준으로 본다.
 - **부모 PR이 머지되거나 리베이스됐을 때**: `git-conventions` 스킬의 3번에 있는 절차를 따른다.
 
 ## 3. 변경 규모별 본문 길이

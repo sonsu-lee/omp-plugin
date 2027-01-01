@@ -1,7 +1,7 @@
 ---
 name: develop
 description: "Run one complete development workflow, from a request or an issue to a verified draft pull request, for a feature, bug fix, or refactoring: settle the outcome, build, trim, review once, verify, publish, and see the first CI run through. Use this skill whenever the user runs /dev, hands over an issue to finish such as 'issue://204 작업해서 PR 올려줘' or 'work on #204', or asks for a change to be carried through to a PR. Do not use for a quick edit the user only wants in the working tree, for questions, for writing only an issue or a PR description, for reviewing someone else's PR, or for merging."
-compatibility: "Requires omp, git, an authenticated gh CLI, and Node.js 22.18 or later."
+compatibility: "Requires the standalone omp binary, git, and an authenticated gh CLI."
 ---
 
 # 요청에서 draft PR까지
@@ -59,7 +59,7 @@ compatibility: "Requires omp, git, an authenticated gh CLI, and Node.js 22.18 or
 4. 최종 커밋에서 아래 스크립트를 돌린다. `<PR base>`는 실제 PR의 base이고, 스택 PR이면 바로 아래 부모 브랜치다.
 
    ```bash
-   node <이 스킬 폴더>/scripts/check-patch.ts --base <PR base>
+   BUN_BE_BUN=1 omp <이 스킬 폴더>/scripts/check-patch.ts --base <PR base>
    ```
 
    커밋하지 않은 변경 가운데 이 작업의 것이 없는지 확인하고, 작업과 무관한 변경은 건드리지 않고 알린다. 그 밖에 표시된 항목(공개 선언, 의존성, 삭제·건너뛴 테스트 등)은 요청에 필요한 변경인지 확인한다.
