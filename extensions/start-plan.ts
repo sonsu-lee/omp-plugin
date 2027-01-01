@@ -14,7 +14,7 @@ export default function startPlan(pi: ExtensionAPI) {
 			name: "start_plan",
 			label: "Start plan",
 			description:
-				"Switch to plan mode, so the user approves how a change will be made before any file changes. Call it when the user asks for a plan, or when what to build is settled but there are several ways to build it or several modules change together. Unless the user asked for a plan, do not call it when the edit and its location are clear. Do not call it while deciding what to build or writing an issue, or while carrying out an approved plan. Call it on its own; it ends the turn and planning continues in plan mode.",
+				"Switch to plan mode, so the user approves how a change will be made before any file changes. Call it when the user asks for a plan, or when what to build is settled but there are several ways to build it or several modules change together, even if you could pick one yourself. Unless the user asked for a plan, do not call it when the request already fixes both the place and the method. Do not call it while deciding what to build or writing an issue, or while carrying out an approved plan. Call it on its own; it ends the turn and planning continues in plan mode.",
 			parameters: pi.zod.object({}),
 			async execute(_id, _params, _signal, _onUpdate, toolCtx) {
 				requested = toolCtx.sessionModes?.getState().plan.status !== "active";
