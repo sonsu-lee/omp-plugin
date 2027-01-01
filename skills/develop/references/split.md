@@ -31,9 +31,11 @@ PR 목록
 
 ```bash
 omp worktree add -b <브랜치> <절대 경로> <base>
-tern new tab --cwd <절대 경로> -- omp '/dev issue://204 PR 2'
+session=$(tern ls --json | jq --argjson pane "$TERN_PANE" '.sessions[] | select(any(.tabs[].blocks[]; .id == $pane)).id')
+tern new tab "$session" --cwd <절대 경로> -- omp '/dev issue://204 PR 2'
 ```
 
+- 세션을 적지 않으면 사용자가 그때 보고 있는 다른 세션에 탭이 열린다.
 - base가 기본 브랜치면 최신 원격 브랜치를 쓴다. base의 PR이 이미 머지됐으면 그 PR의 base에서 시작하고 목록도 고친다.
 - 스택 도구를 쓰는 저장소면 기대는 PR의 브랜치는 그 도구로 만들고, worktree에는 그 브랜치를 꺼낸다.
 - "커밋까지만"처럼 사용자가 정한 것 가운데 이슈에 없는 것은 `/dev` 뒤에 함께 적는다.
